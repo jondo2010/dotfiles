@@ -30,3 +30,7 @@ curl -fsSL https://raw.githubusercontent.com/jondo2010/dotfiles/main/bootstrap.s
 - `dotfiles doctor` checks tools and source repositories.
 
 Set `DOTFILES_NO_ZELLIJ=1` before Fish starts to disable automatic Zellij startup.
+
+Ubuntu keeps Bash as its login shell for POSIX remote-command compatibility.
+
+Interactive Bash sessions immediately enter Fish and then Zellij.

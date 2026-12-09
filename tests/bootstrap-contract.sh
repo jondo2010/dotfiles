@@ -27,8 +27,8 @@ base_line=$(grep -n 'chezmoi --source "$repo_root" apply' "$root/bootstrap.sh" |
 # shellcheck disable=SC2016
 overlay_line=$(grep -n 'chezmoi --source "$overlay_source" apply' "$root/bootstrap.sh" | cut -d: -f1)
 validate_line=$(grep -n 'scripts/validate.sh' "$root/bootstrap.sh" | cut -d: -f1)
-chsh_line=$(grep -n 'chsh -s' "$root/bootstrap.sh" | cut -d: -f1)
+shell_line=$(grep -n 'scripts/configure-login-shell.sh' "$root/bootstrap.sh" | cut -d: -f1)
 
 test "$base_line" -lt "$overlay_line" || fail 'overlay apply precedes base apply'
 test "$overlay_line" -lt "$validate_line" || fail 'validation precedes apply'
-test "$validate_line" -lt "$chsh_line" || fail 'shell change precedes validation'
+test "$validate_line" -lt "$shell_line" || fail 'shell change precedes validation'

@@ -90,6 +90,7 @@ if test "$from_checkout" -eq 0; then
 fi
 
 repo_root=$(unset CDPATH; cd -- "$(dirname -- "$0")" && pwd)
+# shellcheck disable=SC1091
 . "$repo_root/scripts/install-common.sh"
 
 if test "${DOTFILES_SKIP_PACKAGES:-0}" -ne 1; then
@@ -133,11 +134,7 @@ if test "$non_interactive" -eq 0 && command -v dotfiles-secrets >/dev/null 2>&1;
 fi
 
 if test "$skip_shell_change" -eq 0; then
-    fish_path=$(command -v fish)
-    current_shell=$(getent passwd "$(id -un)" 2>/dev/null | cut -d: -f7 || true)
-    if test "$current_shell" != "$fish_path"; then
-        chsh -s "$fish_path"
-    fi
+    "$repo_root/scripts/configure-login-shell.sh"
 fi
 
 note 'installation complete'
