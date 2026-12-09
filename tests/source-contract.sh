@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+root=$(unset CDPATH; cd -- "$(dirname -- "$0")/.." && pwd)
 
 test "$(cat "$root/.chezmoiroot")" = home
 test -d "$root/home"
