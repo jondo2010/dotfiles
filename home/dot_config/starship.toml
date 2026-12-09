@@ -1,0 +1,22 @@
+add_newline = true
+
+[username]
+show_always = true
+format = "[$user ]($style)"
+
+[directory]
+truncation_length = 5
+format = "[$path]($style)[$read_only]($read_only_style) "
+
+[time]
+disabled = false
+time_format = "%T"
+format = "[$time]($style) "
+style = "bright-white"
+
+[character]
+success_symbol = "[>]($style)"
+error_symbol = "[>]($style)"
+
+[package]
+disabled = false
