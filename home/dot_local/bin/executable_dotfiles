@@ -1,0 +1,75 @@
+#!/bin/sh
+set -eu
+
+base_source=${DOTFILES_BASE_SOURCE:-"$HOME/.local/share/chezmoi-base"}
+overlay_source=${DOTFILES_OVERLAY_SOURCE:-"$HOME/.local/share/chezmoi-overlay"}
+
+usage() {
+    printf 'Usage: dotfiles <preview|apply|update|doctor>\n'
+}
+
+validate_sources() {
+    test -d "$base_source/.git" || {
+        printf 'error: base source is unavailable: %s\n' "$base_source" >&2
+        exit 1
+    }
+}
+
+preview() {
+    validate_sources
+    printf '%s\n' 'Shared base changes:'
+    chezmoi --source "$base_source" diff
+    if test -d "$overlay_source/.git"; then
+        printf '%s\n' 'Private overlay changes:'
+        chezmoi --source "$overlay_source" diff
+    fi
+}
+
+apply_sources() {
+    validate_sources
+    chezmoi --source "$base_source" apply --force
+    if test -d "$overlay_source/.git"; then
+        chezmoi --source "$overlay_source" apply --force
+    fi
+    "$base_source/scripts/validate.sh"
+    test ! -x "$overlay_source/scripts/validate-overlay.sh" || \
+        "$overlay_source/scripts/validate-overlay.sh"
+}
+
+update_sources() {
+    validate_sources
+    git -C "$base_source" pull --ff-only
+    if test -d "$overlay_source/.git"; then
+        git -C "$overlay_source" pull --ff-only
+    fi
+    preview
+    printf '%s\n' 'Run dotfiles apply after you review these changes.'
+}
+
+doctor() {
+    failed=0
+    for command_name in chezmoi fish git curl starship zellij eza nvim rg fd fzf jq delta; do
+        if ! command -v "$command_name" >/dev/null 2>&1; then
+            printf 'missing: %s\n' "$command_name" >&2
+            failed=1
+        fi
+    done
+    test -d "$base_source/.git" || {
+        printf 'missing: %s\n' "$base_source" >&2
+        failed=1
+    }
+    test "$failed" -eq 0
+}
+
+test "$#" -eq 1 || {
+    usage >&2
+    exit 2
+}
+
+case $1 in
+    preview) preview ;;
+    apply) apply_sources ;;
+    update) update_sources ;;
+    doctor) doctor ;;
+    *) usage >&2; exit 2 ;;
+esac
