@@ -34,3 +34,9 @@ DOTFILES_LOGIN_SHELL=/bin/bash \
 test "$(grep -Fc '# >>> dotfiles fish launcher >>>' "$test_home/.bashrc")" -eq 1
 
 printf 'printf "noninteractive-ok\\n"\n' | HOME=$test_home bash --noprofile --norc -s | grep -Fq noninteractive-ok
+
+HOME=$test_home \
+PATH="$test_home/bin:$PATH" \
+DOTFILES_TEST_LOG=$test_log \
+    bash --noprofile --rcfile "$test_home/.bashrc" -ic 'printf "codex-payload-ok\\n"' 2>/dev/null |
+    grep -Fq codex-payload-ok

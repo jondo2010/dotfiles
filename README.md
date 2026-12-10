@@ -33,4 +33,6 @@ Set `DOTFILES_NO_ZELLIJ=1` before Fish starts to disable automatic Zellij startu
 
 Ubuntu keeps Bash as its login shell for POSIX remote-command compatibility.
 
-Interactive Bash sessions immediately enter Fish and then Zellij.
+Interactive terminal sessions enter Fish and then Zellij.
+
+Interactive command sessions without a terminal remain in Bash for remote tools.
