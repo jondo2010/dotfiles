@@ -1,4 +1,5 @@
 if status is-interactive \
+        && test (uname -s) = Darwin \
         && command -q zellij \
         && not set -q ZELLIJ \
         && not set -q DOTFILES_NO_ZELLIJ \

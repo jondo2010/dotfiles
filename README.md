@@ -29,10 +29,14 @@ curl -fsSL https://raw.githubusercontent.com/jondo2010/dotfiles/main/bootstrap.s
 - `dotfiles update` pulls both sources and shows pending changes.
 - `dotfiles doctor` checks tools and source repositories.
 
-Set `DOTFILES_NO_ZELLIJ=1` before Fish starts to disable automatic Zellij startup.
+Set `DOTFILES_NO_ZELLIJ=1` before Fish starts to disable automatic Zellij startup on macOS.
 
 Ubuntu keeps Bash as its login shell for POSIX remote-command compatibility.
 
-Interactive terminal sessions enter Fish and then Zellij.
+macOS terminal sessions enter Fish and then Zellij.
+
+Linux terminal sessions enter Fish without automatically starting Zellij.
+
+Zellij leaves mouse selection to the terminal emulator.
 
 Interactive command sessions without a terminal remain in Bash for remote tools.

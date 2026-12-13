@@ -30,6 +30,7 @@ jobs:
           ./tests/bootstrap-contract.sh
           ./tests/config-syntax.sh
           ./tests/login-shell.sh
+          ./tests/zellij-startup.sh
           git diff --check
       - name: Verify idempotent apply
         run: |
