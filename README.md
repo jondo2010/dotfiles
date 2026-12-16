@@ -37,6 +37,8 @@ macOS terminal sessions enter Fish and then Zellij.
 
 Linux terminal sessions enter Fish without automatically starting Zellij.
 
-Zellij leaves mouse selection to the terminal emulator.
+Zellij handles mouse-wheel scrollback.
+
+Hold Shift while selecting text to use the terminal emulator's native selection.
 
 Interactive command sessions without a terminal remain in Bash for remote tools.
