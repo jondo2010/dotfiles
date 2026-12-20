@@ -13,6 +13,6 @@ vim.opt.tabstop = 4
 vim.opt.undofile = true
 vim.opt.termguicolors = true
 
-vim.keymap.set({ "n", "i" }, "<C-s>", "<Cmd>write<CR>", {
-    desc = "Save the current buffer",
-})
+local save_options = { noremap = true, silent = true }
+vim.api.nvim_set_keymap("n", "<C-s>", "<Cmd>write<CR>", save_options)
+vim.api.nvim_set_keymap("i", "<C-s>", "<Cmd>write<CR>", save_options)
