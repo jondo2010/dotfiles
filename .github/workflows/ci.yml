@@ -29,6 +29,7 @@ jobs:
           ./tests/source-contract.sh
           ./tests/bootstrap-contract.sh
           ./tests/config-syntax.sh
+          ./tests/fish-key-bindings.sh
           ./tests/login-shell.sh
           ./tests/zellij-startup.sh
           git diff --check

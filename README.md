@@ -4,6 +4,8 @@ This repository contains a portable terminal configuration for macOS and Ubuntu 
 
 It uses Chezmoi and Fish.
 
+Interactive Fish shells use Vim key bindings.
+
 The bootstrap supports an optional private overlay without work-specific content.
 
 ## Installation
